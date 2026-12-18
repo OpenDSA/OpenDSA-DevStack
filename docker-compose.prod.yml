@@ -112,6 +112,8 @@ services:
     tty: true
     volumes:
       - ./certs:/etc/certs
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/acme-challenge:/var/www/certbot:ro
       - staticvolume:/collected-static
       - ./opendsa:/collected-static/OpenDSA:ro
     depends_on:
